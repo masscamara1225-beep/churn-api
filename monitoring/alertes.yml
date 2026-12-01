@@ -1,0 +1,17 @@
+groups:
+  - name: churn-api
+    rules:
+      - alert: LatenceP95Elevee
+        expr: histogram_quantile(0.95, sum(rate(churn_latence_secondes_bucket[1m])) by (le)) > 0.25
+        for: 1m
+        labels:
+          severite: avertissement
+        annotations:
+          resume: "Latence p95 de prédiction supérieure à 250 ms"
+      - alert: ApiIndisponible
+        expr: up{job="churn-api"} == 0
+        for: 30s
+        labels:
+          severite: critique
+        annotations:
+          resume: "Le service churn-api ne répond plus à Prometheus"
