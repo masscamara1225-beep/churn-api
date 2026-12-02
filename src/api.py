@@ -34,8 +34,12 @@ class Abonne(BaseModel):
 
 @app.get("/sante")
 def sante() -> dict:
-    return {"statut": "ok", "service": "churn-api", "version_app": VERSION, "commit_modele": INFOS.get("commit")}
-
+    return {
+        "statut": "ok",
+        "service": "churn-api",
+        "version_app": VERSION,
+        "commit_modele": INFOS.get("commit"),
+    }
 
 @app.post("/predire")
 def predire(a: Abonne) -> dict:
