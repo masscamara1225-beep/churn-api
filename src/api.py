@@ -44,7 +44,7 @@ def predire(a: Abonne) -> dict:
     proba = float(modele.predict_proba(x)[0, 1])
     risque = "eleve" if proba >= 0.5 else "faible"
     REQUETES.labels(resultat=risque).inc()
-    # TODO (C1) : enregistrer la durée de traitement dans l'histogramme LATENCE
+    LATENCE.observe(time.perf_counter() - t0)
     return {"probabilite_churn": round(proba, 4), "risque": risque, "version_app": VERSION}
 
 
